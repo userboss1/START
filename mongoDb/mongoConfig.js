@@ -6,15 +6,15 @@ let client;
 let db;
 
 export const connect = async () => {
-  if (db) return db; // already connected
+  if (db) return db; 
   try {
     client = new MongoClient(process.env.MONGO_URI);
     await client.connect();
-    db = client.db(process.env.DB_NAME); // from .env
+    db = client.db(process.env.DB_NAME); 
     console.log("✅ MongoDB connected");
     return db;
   } catch (error) {
-    console.error("❌ MongoDB connection failed:", error);
+    console.error(" MongoDB connection failed:", error);
     throw error;
   }
 };
